@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SVGWave — Wave Background Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app">
+    <h1 class="title">🌊 SVG<span class="accent">Wave</span></h1>
+    <div class="preview-wrap"><svg id="wave-svg" viewBox="0 0 1440 320" preserveAspectRatio="none"></svg></div>
+    <div class="controls">
+        <div class="ctrl"><label>Waves <span id="layers-val">3</span></label><input type="range" class="slider" id="layers" min="1" max="5" value="3" oninput="generate()"></div>
+        <div class="ctrl"><label>Height <span id="height-val">200</span></label><input type="range" class="slider" id="height" min="50" max="300" value="200" oninput="generate()"></div>
+        <div class="ctrl"><label>Amplitude <span id="amp-val">40</span></label><input type="range" class="slider" id="amp" min="10" max="100" value="40" oninput="generate()"></div>
+        <div class="ctrl"><label>Smoothness <span id="smooth-val">3</span></label><input type="range" class="slider" id="smooth" min="2" max="8" value="3" oninput="generate()"></div>
+        <div class="color-row">
+            <div><label>Color 1</label><input type="color" id="c1" value="#6366f1" class="color-input" onchange="generate()"></div>
+            <div><label>Color 2</label><input type="color" id="c2" value="#8b5cf6" class="color-input" onchange="generate()"></div>
+        </div>
+        <div class="btns">
+            <button class="btn btn-primary" onclick="generate()">🎲 Randomize</button>
+            <button class="btn btn-sm" onclick="copySVG()">📋 Copy SVG</button>
+            <button class="btn btn-sm" onclick="downloadSVG()">📥 Download</button>
+        </div>
+    </div>
+    <div class="code-section"><pre class="code" id="code"></pre></div>
+</div>
+<script src="app.js"></script>
+</body></html>
